@@ -17,9 +17,9 @@ export const metadata: Metadata = {
     "Custom sofas, sectionals and seating handcrafted in Bangalore — your size, fabric, foam and frame, built to last.",
 }
 
-const galleryImages = Array.from({ length: 6 }, (_, i) => ({
-  src: `/images/placeholders/gallery-${i + 1}.svg`,
-  alt: `Finished furniture by Shanthi Sofa Works, example ${i + 1}`,
+const galleryImages = Array.from({ length: 15 }, (_, i) => ({
+  src: `/images/gallery/gallery-${String(i + 1).padStart(2, "0")}.webp`,
+  alt: `Furniture handcrafted by Shanthi Sofa Works, example ${i + 1}`,
 }))
 
 export default function FurniturePage() {

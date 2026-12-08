@@ -99,8 +99,8 @@ export default function ServicesPage() {
           <Reveal className="mx-auto mt-12 max-w-3xl overflow-hidden rounded-2xl ring-1 ring-border">
             <div className="grid grid-cols-[1.4fr_1fr_1fr] bg-primary text-primary-foreground">
               <div className="p-4 text-sm font-medium" />
-              <div className="p-4 text-center text-sm font-medium">Restore with us</div>
-              <div className="p-4 text-center text-sm font-medium text-primary-foreground/70">
+              <div className="p-4 text-left text-sm font-medium">Restore with us</div>
+              <div className="p-4 text-left text-sm font-medium text-primary-foreground/70">
                 Buy new
               </div>
             </div>
@@ -112,11 +112,11 @@ export default function ServicesPage() {
                 }`}
               >
                 <div className="p-4 text-sm font-medium">{row.point}</div>
-                <div className="flex items-center justify-center gap-2 p-4 text-center text-sm">
+                <div className="flex items-center justify-start gap-2 p-4 text-left text-sm">
                   <Check className="size-4 shrink-0 text-brand" />
                   <span>{row.repair}</span>
                 </div>
-                <div className="flex items-center justify-center gap-2 p-4 text-center text-sm text-muted-foreground">
+                <div className="flex items-center justify-start gap-2 p-4 text-left text-sm text-muted-foreground">
                   <X className="size-4 shrink-0 opacity-50" />
                   <span>{row.replace}</span>
                 </div>

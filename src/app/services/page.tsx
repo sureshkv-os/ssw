@@ -1,9 +1,15 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import { Check, X } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { SmartImage } from "@/components/ui/smart-image"
 import { Reveal } from "@/components/ui/reveal"
+import {
+  Comparison,
+  ComparisonItem,
+  ComparisonHandle,
+} from "@/components/ui/comparison"
 import {
   Accordion,
   AccordionContent,
@@ -79,26 +85,41 @@ export default function ServicesPage() {
             align="center"
             eyebrow="See the difference"
             title="Before & after"
-            subtitle="Real transformations from homes across Bangalore."
+            subtitle="Drag the slider on each photo to reveal the transformation."
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2">
             {beforeAfter.map((item, i) => (
               <Reveal key={item.id} delay={(i % 2) * 0.08}>
                 <div className="overflow-hidden rounded-3xl bg-card ring-1 ring-border">
-                  <div className="grid grid-cols-2">
-                    <div className="relative">
-                      <SmartImage src={item.before} alt="Sofa before restoration" aspect="aspect-square" sizes="25vw" />
-                      <Badge className="absolute left-3 top-3 bg-foreground/70 text-background">
+                  <Comparison className="aspect-[4/3] w-full">
+                    <ComparisonItem position="start">
+                      <Image
+                        src={item.before}
+                        alt="Sofa before restoration"
+                        fill
+                        draggable={false}
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                      <Badge className="absolute left-3 top-3 z-10 bg-foreground/70 text-background">
                         Before
                       </Badge>
-                    </div>
-                    <div className="relative">
-                      <SmartImage src={item.after} alt="Sofa after restoration by Shanthi Sofa Works" aspect="aspect-square" sizes="25vw" />
-                      <Badge className="absolute left-3 top-3 bg-brand text-brand-foreground">
+                    </ComparisonItem>
+                    <ComparisonItem position="end">
+                      <Image
+                        src={item.after}
+                        alt="Sofa after restoration by Shanthi Sofa Works"
+                        fill
+                        draggable={false}
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                      <Badge className="absolute right-3 top-3 z-10 bg-brand text-brand-foreground">
                         After
                       </Badge>
-                    </div>
-                  </div>
+                    </ComparisonItem>
+                    <ComparisonHandle />
+                  </Comparison>
                   <div className="p-4 text-center text-sm font-medium text-muted-foreground">
                     Restored by Shanthi Sofa Works
                   </div>

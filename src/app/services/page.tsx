@@ -34,7 +34,7 @@ export default function ServicesPage() {
         eyebrow="Repair & restoration"
         title="Love it again, don't replace it"
         subtitle="Sagging cushions, a torn arm, a recliner that won't recline — most sofas are worth saving. We restore them to feel and look brand new, usually for far less than buying new."
-        image="/images/placeholders/hero-services.png"
+        image="/images/placeholders/hero-services.webp"
         imageAlt="A craftsman restoring a sofa"
         ctaLabel="Book a free inspection"
         ctaHref="/contact"

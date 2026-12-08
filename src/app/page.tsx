@@ -61,7 +61,7 @@ export default function HomePage() {
 
           <Reveal delay={0.1} className="relative">
             <SmartImage
-              src="/images/placeholders/hero-home.png"
+              src="/images/placeholders/hero-home.webp"
               alt="A handcrafted sofa in a bright Bangalore living room"
               aspect="aspect-[4/5] sm:aspect-[3/2] lg:aspect-[4/5]"
               className="rounded-3xl shadow-xl shadow-foreground/5 ring-1 ring-border"
@@ -90,7 +90,7 @@ export default function HomePage() {
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             <PillarCard
               href="/furniture"
-              image="/images/placeholders/pillar-furniture.png"
+              image="/images/placeholders/pillar-furniture.webp"
               icon={<Sofa className="size-5" />}
               kicker="New sofas & furniture"
               title="Built to order, built to last"
@@ -99,7 +99,7 @@ export default function HomePage() {
             />
             <PillarCard
               href="/services"
-              image="/images/placeholders/pillar-repair.png"
+              image="/images/placeholders/pillar-repair.webp"
               icon={<Hammer className="size-5" />}
               kicker="Repair & restoration"
               title="Make it feel new again"

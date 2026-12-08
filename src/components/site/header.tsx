@@ -44,7 +44,7 @@ export function SiteHeader() {
       <div className="container-tight flex h-16 items-center justify-between md:h-20">
         <Link href="/" className="group flex items-center gap-2.5">
           <Image
-            src="/ssw-logo.png"
+            src="/ssw-logo.webp"
             alt="Shanthi Sofa Works"
             width={253}
             height={160}

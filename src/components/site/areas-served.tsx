@@ -33,7 +33,7 @@ export function AreasServed() {
 
         <Reveal className="mt-12">
           <SmartImage
-            src="/areas-we-serve.jpeg"
+            src="/areas-we-serve.webp"
             alt="Map of Bangalore showing the neighbourhoods Shanthi Sofa Works serves, with a pin on each locality"
             aspect="aspect-[16/9]"
             className="rounded-3xl ring-1 ring-border shadow-sm"

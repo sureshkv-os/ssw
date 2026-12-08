@@ -29,7 +29,7 @@ export default function FurniturePage() {
         eyebrow="New sofas & furniture"
         title="Made for your space, down to the inch"
         subtitle="From a compact two-seater to a grand sectional, every piece is designed around your room, your comfort and your style — then handcrafted in our own workshop."
-        image="/images/placeholders/hero-furniture.png"
+        image="/images/placeholders/hero-furniture.webp"
         imageAlt="A newly made custom sofa"
         ctaLabel="Start your custom sofa"
         ctaHref="/contact"

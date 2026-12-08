@@ -37,7 +37,7 @@ export function SiteFooter() {
           <div className="max-w-sm">
             <div className="flex items-center gap-2.5">
               <Image
-                src="/ssw-logo.png"
+                src="/ssw-logo.webp"
                 alt="Shanthi Sofa Works"
                 width={253}
                 height={160}

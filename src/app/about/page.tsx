@@ -21,7 +21,7 @@ export default function AboutPage() {
         eyebrow="Our story"
         title="Two decades of honest craft"
         subtitle="Shanthi Sofa Works began with a simple belief: a well-made sofa should be built with care and repaired with the same. Twenty years on, that belief still runs the workshop."
-        image="/images/placeholders/about-workshop.png"
+        image="/images/placeholders/about-workshop.webp"
         imageAlt="The Shanthi Sofa Works workshop"
       />
 
@@ -30,7 +30,7 @@ export default function AboutPage() {
         <div className="container-tight grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
           <Reveal>
             <SmartImage
-              src="/images/placeholders/about-founder.png"
+              src="/images/placeholders/about-founder.webp"
               alt={`${site.founder}, founder of ${site.name}`}
               aspect="aspect-[4/5]"
               className="rounded-3xl ring-1 ring-border"

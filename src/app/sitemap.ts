@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next"
 import { site, nav } from "@/lib/site"
 
+export const dynamic = "force-static"
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return nav.map((item) => ({
     url: `${site.url}${item.href === "/" ? "" : item.href}`,

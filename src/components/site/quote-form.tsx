@@ -6,7 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { MessageCircle, Send, Loader2 } from "lucide-react"
 import { toast } from "sonner"
 
-import { submitQuote } from "@/app/actions"
 import { quoteSchema, type QuoteInput } from "@/lib/quote"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -28,6 +27,10 @@ import {
 } from "@/components/ui/select"
 import { serviceTypes, waLink } from "@/lib/site"
 
+// Public Web3Forms access key (safe to ship client-side — it only allows
+// posting to this form's configured destination).
+const WEB3FORMS_ACCESS_KEY = "cc83bee2-baae-455b-9d74-9c7d9e932fae"
+
 function buildWhatsAppMessage(v: QuoteInput) {
   return `Hi Shanthi Sofa Works! I'd like a quote.
 Name: ${v.name}
@@ -43,20 +46,37 @@ export function QuoteForm() {
     defaultValues: { name: "", phone: "", service: "", message: "" },
   })
 
+  // Static site: the validated details are emailed via Web3Forms (no backend).
   async function onSubmit(values: QuoteInput) {
     setPending(true)
     try {
-      const res = await submitQuote(values)
-      if (res.ok) {
-        toast.success("Thank you! We'll call you back shortly.", {
-          description: "Prefer to chat now? Tap “Send via WhatsApp”.",
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: "New quote request — Shanthi Sofa Works",
+          from_name: "Shanthi Sofa Works website",
+          name: values.name,
+          phone: values.phone,
+          service: values.service,
+          message: values.message || "(no additional details)",
+        }),
+      })
+      const data = await res.json()
+      if (data.success) {
+        toast.success("Thank you! We've received your request.", {
+          description: "We'll call you back shortly about your free quote.",
         })
         form.reset()
       } else {
-        toast.error(res.error)
+        toast.error(data.message || "Couldn't send — please call or WhatsApp us.")
       }
     } catch {
-      toast.error("Something went wrong. Please call or WhatsApp us instead.")
+      toast.error("Network error — please call or WhatsApp us instead.")
     } finally {
       setPending(false)
     }
@@ -167,7 +187,7 @@ export function QuoteForm() {
             ) : (
               <Send className="size-4" />
             )}
-            Request a quote
+            {pending ? "Sending…" : "Request a quote"}
           </Button>
           <Button
             type="button"

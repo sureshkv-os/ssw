@@ -190,32 +190,12 @@ export const repairVsReplace = [
   { point: "Sustainability", repair: "Far less waste", replace: "Old sofa to landfill" },
 ];
 
-export const beforeAfter = [
-  {
-    title: "Living room revival",
-    area: "Whitefield",
-    before: "/images/placeholders/before-1.svg",
-    after: "/images/placeholders/after-1.svg",
-  },
-  {
-    title: "Leather sofa restored",
-    area: "Indiranagar",
-    before: "/images/placeholders/before-2.svg",
-    after: "/images/placeholders/after-2.svg",
-  },
-  {
-    title: "Recliner brought back to life",
-    area: "HSR Layout",
-    before: "/images/placeholders/before-3.svg",
-    after: "/images/placeholders/after-3.svg",
-  },
-  {
-    title: "Office reception refresh",
-    area: "Electronic City",
-    before: "/images/placeholders/before-4.svg",
-    after: "/images/placeholders/after-4.svg",
-  },
-];
+// Real restoration jobs: before_N is paired with its finished shot gallery_N.
+export const beforeAfter = [1, 2, 3, 5, 6, 7, 8].map((n) => ({
+  id: `ba-${n}`,
+  before: `/images/before/before_${n}.webp`,
+  after: `/images/gallery/gallery_${n}.webp`,
+}));
 
 /* ---------------- Shared ---------------- */
 

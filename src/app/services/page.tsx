@@ -83,29 +83,24 @@ export default function ServicesPage() {
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-2">
             {beforeAfter.map((item, i) => (
-              <Reveal key={item.title} delay={(i % 2) * 0.08}>
+              <Reveal key={item.id} delay={(i % 2) * 0.08}>
                 <div className="overflow-hidden rounded-3xl bg-card ring-1 ring-border">
                   <div className="grid grid-cols-2">
                     <div className="relative">
-                      <SmartImage src={item.before} alt={`${item.title} before`} aspect="aspect-square" sizes="25vw" />
+                      <SmartImage src={item.before} alt="Sofa before restoration" aspect="aspect-square" sizes="25vw" />
                       <Badge className="absolute left-3 top-3 bg-foreground/70 text-background">
                         Before
                       </Badge>
                     </div>
                     <div className="relative">
-                      <SmartImage src={item.after} alt={`${item.title} after`} aspect="aspect-square" sizes="25vw" />
+                      <SmartImage src={item.after} alt="Sofa after restoration by Shanthi Sofa Works" aspect="aspect-square" sizes="25vw" />
                       <Badge className="absolute left-3 top-3 bg-brand text-brand-foreground">
                         After
                       </Badge>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between p-5">
-                    <h3 className="font-heading text-base font-medium">
-                      {item.title}
-                    </h3>
-                    <span className="text-sm text-muted-foreground">
-                      {item.area}
-                    </span>
+                  <div className="p-4 text-center text-sm font-medium text-muted-foreground">
+                    Restored by Shanthi Sofa Works
                   </div>
                 </div>
               </Reveal>

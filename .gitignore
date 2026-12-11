@@ -44,3 +44,6 @@ next-env.d.ts
 /public/images/gallery/*.jpeg
 /public/images/gallery/*.jpg
 /public/images/gallery/*.mp4
+
+# Temp dir
+/tmp/

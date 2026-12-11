@@ -313,6 +313,12 @@ export const areaPages: AreaPage[] = [
   { slug: "sofa-repair-indiranagar", area: "Indiranagar", priority: true, localNote: "Indiranagar is close to our base, so same-day inspection and quick turnaround are easy for its homes, apartments and cafés." },
   { slug: "sofa-repair-jayanagar", area: "Jayanagar", priority: true, localNote: "We've restored many older, well-built sofas in Jayanagar's established homes — often exactly the pieces that are worth repairing rather than replacing." },
   { slug: "sofa-repair-jp-nagar", area: "JP Nagar", priority: true, localNote: "JP Nagar is near our Koramangala workshop, so doorstep inspection and collection are quick across its phases." },
+  { slug: "sofa-repair-sarjapur-road", area: "Sarjapur Road", priority: false, localNote: "Sarjapur Road's fast-growing apartment communities are a regular stop for us; for bigger jobs we collect and return from our Koramangala workshop." },
+  { slug: "sofa-repair-marathahalli", area: "Marathahalli", priority: false, localNote: "We cover Marathahalli's apartments and homes near the Outer Ring Road; collection and return are straightforward for workshop jobs." },
+  { slug: "sofa-repair-electronic-city", area: "Electronic City", priority: false, localNote: "Electronic City is a longer run from Koramangala, so we plan inspections and pickups efficiently for its apartment communities and villas." },
+  { slug: "sofa-repair-hebbal", area: "Hebbal", priority: false, localNote: "We serve Hebbal and the north Bangalore belt; for larger restoration we collect the piece and return it fitted from our workshop." },
+  { slug: "sofa-repair-btm-layout", area: "BTM Layout", priority: false, localNote: "BTM Layout is close to our Koramangala base, which keeps doorstep inspection and turnaround quick." },
+  { slug: "sofa-repair-yelahanka", area: "Yelahanka", priority: false, localNote: "We cover Yelahanka and surrounding north Bangalore; inspections are scheduled and pickups arranged for any workshop jobs." },
 ]
 
 export const areaPageBySlug = Object.fromEntries(

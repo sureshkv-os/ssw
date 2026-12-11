@@ -3,13 +3,14 @@ import { Phone, MessageCircle, Clock, MapPin, ShieldCheck } from "lucide-react"
 import { Reveal } from "@/components/ui/reveal"
 import { QuoteForm } from "@/components/site/quote-form"
 import { AreasServed } from "@/components/site/areas-served"
-import { site, telLink, waLink, trustBadges } from "@/lib/site"
+import { site, telLink, waLink, trustBadges, pageMetadata } from "@/lib/site"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact & Free Quote",
   description:
     "Request a free quote or doorstep inspection from Shanthi Sofa Works. Call or WhatsApp us, or send the form and we'll call you back.",
-}
+  path: "/contact/",
+})
 
 export default function ContactPage() {
   return (

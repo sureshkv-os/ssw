@@ -19,17 +19,34 @@ import {
   repairProcess,
   repairVsReplace,
   faqs,
+  pageMetadata,
 } from "@/lib/site"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Sofa Repair & Restoration",
   description:
     "Reupholstery, frame & spring repair, recliner fixes, leather restoration, cleaning and foam replacement across Bangalore. Free doorstep inspection.",
+  path: "/services/",
+})
+
+// FAQ rich-result structured data for the questions rendered below.
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 }
 
 export default function ServicesPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <PageHero
         eyebrow="Repair & restoration"
         title="Love it again, don't replace it"

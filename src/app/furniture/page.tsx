@@ -9,13 +9,14 @@ import { PageHero } from "@/components/site/page-hero"
 import { SectionHeading } from "@/components/site/section-heading"
 import { Gallery } from "@/components/site/gallery"
 import { CtaBand } from "@/components/site/cta-band"
-import { productCategories, foamOptions, buildProcess } from "@/lib/site"
+import { productCategories, foamOptions, buildProcess, pageMetadata } from "@/lib/site"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "New Sofas & Furniture",
   description:
     "Custom sofas, sectionals and seating handcrafted in Bangalore — your size, fabric, foam and frame, built to last.",
-}
+  path: "/furniture/",
+})
 
 const galleryImages = Array.from({ length: 8 }, (_, i) => ({
   src: `/images/gallery/gallery_${i + 1}.webp`,

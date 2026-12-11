@@ -56,7 +56,7 @@ export function SiteHeader() {
               Shanthi Sofa Works
             </span>
             <span className="text-[0.58rem] uppercase tracking-[0.16em] text-muted-foreground">
-              Bangalore · since 2004
+              Bangalore · since 2007
             </span>
           </span>
         </Link>

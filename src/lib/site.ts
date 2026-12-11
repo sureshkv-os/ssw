@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 export const site = {
   name: "Shanthi Sofa Works",
   shortName: "Shanthi Sofa Works",
@@ -11,13 +13,62 @@ export const site = {
   phoneDisplay: "+91 80733 91545",
   whatsapp: "918073391545",
   city: "Bangalore",
+  founded: 2007,
   hours: "Mon – Sat, 9:00 AM – 8:00 PM",
+  // Canonical NAP (Name-Address-Phone). Keep identical to Google Business
+  // Profile and every citation — change it here and nowhere else.
+  address: {
+    street:
+      "173, 12th Cross Rd, Teacher's Colony, Jakkasandra, 1st Block Koramangala",
+    locality: "Koramangala",
+    city: "Bengaluru",
+    region: "KA",
+    postalCode: "560034",
+    country: "IN",
+    full: "173, 12th Cross Rd, Teacher's Colony, Jakkasandra, 1st Block Koramangala, Bengaluru, Karnataka 560034",
+  },
   socials: {
     facebook: "https://www.facebook.com/Shanthi-Sofas-pAnd-Furniture-Works-108132203386061/",
     instagram: "https://www.instagram.com/shanthi_sofaworks?igsh=MTNhMG51MGZyemRwcg%3D%3D&utm_source=qr",
     youtube: "https://www.youtube.com/@shanthisofaandfurniturewor9429",
   },
 } as const;
+
+/** Shared social-share image (1200×630). Swap public/og.jpeg to change it. */
+export const ogImage = {
+  url: "/og.jpeg",
+  width: 1200,
+  height: 630,
+  alt: `${site.name} — ${site.tagline}`,
+} as const;
+
+/**
+ * Per-page metadata: adds a canonical URL plus page-specific Open Graph
+ * title/description/image (Next does not derive these from `title`/`description`
+ * on its own, so without this every page would share the layout's defaults).
+ * `path` should match the deployed URL, i.e. keep the trailing slash.
+ */
+export function pageMetadata({
+  title,
+  description,
+  path,
+}: {
+  title: string;
+  description: string;
+  path: string;
+}): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title: `${title} · ${site.name}`,
+      description,
+      url: path,
+      images: [ogImage],
+    },
+  };
+}
 
 export function waLink(message?: string) {
   const base = `https://wa.me/${site.whatsapp}`;

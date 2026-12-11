@@ -8,6 +8,7 @@ import { SectionHeading } from "@/components/site/section-heading"
 import { Testimonials } from "@/components/site/testimonials"
 import { AreasServed } from "@/components/site/areas-served"
 import { CtaBand } from "@/components/site/cta-band"
+import { TrustBar } from "@/components/site/trust-bar"
 import {
   productCategories,
   services,
@@ -15,6 +16,17 @@ import {
   trustBadges,
   telLink,
 } from "@/lib/site"
+
+// Map the homepage service cards to their dedicated SEO landing pages so the
+// homepage passes link equity to them (and users land on the focused page).
+const serviceHref: Record<string, string> = {
+  repair: "/sofa-repair-bangalore/",
+  upholstery: "/sofa-upholstery-bangalore/",
+  recliner: "/recliner-repair-bangalore/",
+  leather: "/leather-sofa-repair-bangalore/",
+  foam: "/cushion-foam-replacement-bangalore/",
+  cleaning: "/services/",
+}
 
 export default function HomePage() {
   return (
@@ -77,6 +89,8 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      <TrustBar />
 
       {/* Two pillars */}
       <section className="section pt-6 md:pt-10">
@@ -168,20 +182,22 @@ export default function HomePage() {
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
               <Reveal key={s.slug} delay={(i % 3) * 0.06}>
-                <Card className="group h-full overflow-hidden border-border/70 pt-0">
-                  <SmartImage
-                    src={s.image}
-                    alt={s.title}
-                    aspect="aspect-[16/10]"
-                    imgClassName="group-hover:scale-105"
-                  />
-                  <CardContent>
-                    <h3 className="font-heading text-lg font-medium">{s.title}</h3>
-                    <p className="mt-1.5 text-sm text-muted-foreground">
-                      {s.blurb}
-                    </p>
-                  </CardContent>
-                </Card>
+                <Link href={serviceHref[s.slug] ?? "/services"} className="group block h-full">
+                  <Card className="h-full overflow-hidden border-border/70 pt-0 transition-shadow hover:shadow-lg">
+                    <SmartImage
+                      src={s.image}
+                      alt={s.title}
+                      aspect="aspect-[16/10]"
+                      imgClassName="group-hover:scale-105"
+                    />
+                    <CardContent>
+                      <h3 className="font-heading text-lg font-medium">{s.title}</h3>
+                      <p className="mt-1.5 text-sm text-muted-foreground">
+                        {s.blurb}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </Link>
               </Reveal>
             ))}
           </div>

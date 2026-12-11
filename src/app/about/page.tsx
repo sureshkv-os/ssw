@@ -6,13 +6,14 @@ import { PageHero } from "@/components/site/page-hero"
 import { SectionHeading } from "@/components/site/section-heading"
 import { Testimonials } from "@/components/site/testimonials"
 import { CtaBand } from "@/components/site/cta-band"
-import { site, stats, trustBadges } from "@/lib/site"
+import { site, stats, trustBadges, pageMetadata } from "@/lib/site"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description:
     "Twenty years of sofa craftsmanship in Bangalore, led by founder Vicky Anand. Meet the workshop behind Shanthi Sofa Works.",
-}
+  path: "/about/",
+})
 
 export default function AboutPage() {
   return (

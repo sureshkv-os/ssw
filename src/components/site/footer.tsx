@@ -1,7 +1,8 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Phone, MessageCircle } from "lucide-react"
+import { Phone, MessageCircle, MapPin } from "lucide-react"
 import { nav, site, telLink, waLink, areas } from "@/lib/site"
+import { servicePages, areaPages } from "@/lib/seo"
 
 function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -33,7 +34,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-secondary/40">
       <div className="container-tight py-16">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.1fr]">
           <div className="max-w-sm">
             <div className="flex items-center gap-2.5">
               <Image
@@ -74,12 +75,41 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/sofa-repair-cost-bangalore/" className="transition-colors hover:text-foreground">
+                  Price guide
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq/" className="transition-colors hover:text-foreground">
+                  FAQ
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-medium">Services</h3>
+            <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+              {servicePages.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/${s.slug}/`} className="transition-colors hover:text-foreground">
+                    {s.service}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h3 className="text-sm font-medium">Get in touch</h3>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+              <li>
+                <span className="inline-flex items-start gap-2">
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-brand" />
+                  <span>{site.address.full}</span>
+                </span>
+              </li>
               <li>
                 <a href={telLink} className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
                   <Phone className="size-4 text-brand" />
@@ -100,10 +130,21 @@ export function SiteFooter() {
 
         <div className="mt-12 border-t border-border/70 pt-8">
           <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
-            Areas we serve
+            Sofa repair near you
+          </p>
+          <p className="mt-3 flex flex-wrap gap-x-2 gap-y-1 text-sm leading-relaxed text-muted-foreground">
+            {areaPages.map((a) => (
+              <Link
+                key={a.slug}
+                href={`/${a.slug}/`}
+                className="transition-colors hover:text-foreground"
+              >
+                {a.area}
+              </Link>
+            ))}
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            {areas.join(" · ")}
+            Also serving: {areas.filter((x) => !areaPages.some((a) => a.area === x)).join(" · ")}
           </p>
         </div>
 
